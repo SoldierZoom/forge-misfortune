@@ -4,6 +4,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
+import net.soldierzoom.misfortune.curse.main.CurseType;
 import net.soldierzoom.misfortune.curse.main.ICurse;
 import net.soldierzoom.misfortune.network.ModNetwork;
 import net.soldierzoom.misfortune.network.S2C_CurseSyncPacket;

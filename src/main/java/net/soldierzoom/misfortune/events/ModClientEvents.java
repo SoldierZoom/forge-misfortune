@@ -14,6 +14,7 @@ import net.soldierzoom.misfortune.Misfortune;
 import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
 import net.soldierzoom.misfortune.curse.main.CurseType;
 import net.soldierzoom.misfortune.curse.main.ICurse;
+import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
 
 @Mod.EventBusSubscriber(modid = Misfortune.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ModClientEvents {
@@ -38,7 +39,7 @@ public class ModClientEvents {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.player!=event.getPlayer()) return;
 
-        shaderActive = event.getCurse()==CurseType.BLINDNESS;
+        shaderActive = event.getCurse()==PlayerCurseType.BLINDNESS;
         toggleBlindShader(mc);
     }
     @SubscribeEvent
@@ -54,7 +55,7 @@ public class ModClientEvents {
         ICurse curse = PlayerCurse.getOrNull(mc.player);
         if (curse == null) return;
 
-        if (curse.get() == CurseType.DEAFNESS && event.getSound() != null
+        if (curse.get() == PlayerCurseType.DEAFNESS && event.getSound() != null
                 && event.getSound().getSource() != net.minecraft.sounds.SoundSource.MUSIC) {
             event.setSound(null);
         }
@@ -68,7 +69,7 @@ public class ModClientEvents {
         ICurse curse = PlayerCurse.getOrNull(mc.player);
         if (curse == null) return;
 
-        if (curse.get()==CurseType.CANT_FEEL) {
+        if (curse.get()== PlayerCurseType.CANT_FEEL) {
             if (event.getOverlay() == VanillaGuiOverlay.PLAYER_HEALTH.type()
                     || event.getOverlay() == VanillaGuiOverlay.FOOD_LEVEL.type()) {
 

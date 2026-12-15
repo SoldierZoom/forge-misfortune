@@ -2,24 +2,31 @@ package net.soldierzoom.misfortune.curse.main;
 
 import net.minecraft.resources.ResourceLocation;
 
-public enum CurseType {
-    NONE("none"),
-    BLINDNESS("blindness"),
-    DEAFNESS("deafness"),
-    CANT_FEEL("cant_feel");
+public interface CurseType {
 
-    private final String id;
-
-    CurseType(String id) { this.id = id; }
-
-    public String id() { return id; }
-
-    public static CurseType fromId(String id) {
-        for (CurseType t : values()) if (t.id.equals(id)) return t;
-        return NONE;
+    default String id() {
+        return this.toString().toLowerCase();
     }
 
-    public ResourceLocation rl(String modid) {
-        return ResourceLocation.fromNamespaceAndPath(modid, id);
+
+    static <E extends Enum<E> & CurseType> E fromId(String id, Class<E> enumClass) {
+        //searches specified enum for curse with matching id
+        for(E type: enumClass.getEnumConstants()) {
+            if(type.id().equals(id)) return type;
+        }
+        //if id invalid returns fallback enum NONE
+        for (E type : enumClass.getEnumConstants()) {
+            if (type.id().equals("none")) return type;
+        }
+        //throws error if NONE doesn't exist in enum class
+        throw new IllegalArgumentException("Unknown curse id '" + id + "' for " + enumClass.getSimpleName());
+    }
+
+    static <E extends Enum<E> & CurseType> E fromId(Class<E> enumClass) {
+        return fromId("none",enumClass);
+    }
+
+    default ResourceLocation rl(String modid) {
+        return ResourceLocation.fromNamespaceAndPath(modid, id());
     }
 }

@@ -11,7 +11,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
-import net.soldierzoom.misfortune.curse.main.CurseType;
+import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
 
 import java.util.Collection;
 import java.util.Objects;
@@ -42,7 +42,7 @@ public class CurseCommand {
     //suggestions
     private static final SuggestionProvider<CommandSourceStack> CURSE_TYPES =
             (context, builder) -> {
-                for (CurseType curse : CurseType.values()) {
+                for (PlayerCurseType curse : PlayerCurseType.values()) {
                     builder.suggest(curse.id());
                 }
                 return builder.buildFuture();
@@ -51,7 +51,7 @@ public class CurseCommand {
     //command funcs
     private static int getPlayerCurse(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(context, "player");
-        CurseType curse = PlayerCurse.get(player).get();
+        PlayerCurseType curse = PlayerCurse.get(player).get();
         player.sendSystemMessage(Component.literal("Your curse is: " + curse.id()));
         return 1;
     }
@@ -60,16 +60,16 @@ public class CurseCommand {
         //gets player who executed cmd
         ServerPlayer player = Objects.requireNonNull(context.getSource().getPlayer());
 
-        CurseType curse = PlayerCurse.get(player).get();
+        PlayerCurseType curse = PlayerCurse.get(player).get();
         player.sendSystemMessage(Component.literal("Your curse is: " + curse.id()));
         return 1;
     }
 
     private static int setCurses(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         String curseId = StringArgumentType.getString(context, "curse");
-        CurseType newCurse;
+        PlayerCurseType newCurse;
         try {
-            newCurse = CurseType.valueOf(curseId.toUpperCase());
+            newCurse = PlayerCurseType.valueOf(curseId.toUpperCase());
         } catch (IllegalArgumentException e) {
             throw CommandSyntaxException.BUILT_IN_EXCEPTIONS
                     .literalIncorrect().create(curseId);
@@ -84,10 +84,10 @@ public class CurseCommand {
 
     private static int setCurse(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         String curseId = StringArgumentType.getString(context, "curse");//gets curseid from arg
-        CurseType newCurse;
+        PlayerCurseType newCurse;
         try {
-            //trys to convert id to curseType
-            newCurse = CurseType.valueOf(curseId.toUpperCase());
+            //trys to convert id to PlayerCurseType
+            newCurse = PlayerCurseType.valueOf(curseId.toUpperCase());
         } catch (IllegalArgumentException e) {
             //if it does not match throws arg error
             throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownArgument().create();

@@ -6,14 +6,15 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
 import net.soldierzoom.misfortune.curse.main.CurseType;
+import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
 import net.soldierzoom.misfortune.network.ModNetwork;
 import net.soldierzoom.misfortune.network.S2C_CurseSyncPacket;
 
 public class CurseAssignment {
-    private static final CurseType[] POOL = {
-            CurseType.BLINDNESS,
-            CurseType.DEAFNESS,
-            CurseType.CANT_FEEL
+    private static final PlayerCurseType[] POOL = {
+            PlayerCurseType.BLINDNESS,
+            PlayerCurseType.DEAFNESS,
+            PlayerCurseType.CANT_FEEL
     };
 
     @SubscribeEvent
@@ -21,7 +22,7 @@ public class CurseAssignment {
         if (!(e.getEntity() instanceof ServerPlayer sp)) return;
 
         if (!PlayerCurse.isAssigned(sp)) {
-            CurseType picked = pickRandom(sp.getRandom());
+            PlayerCurseType picked = pickRandom(sp.getRandom());
             PlayerCurse.setAndSync(picked, sp);
         } else {
             //update client
@@ -32,7 +33,7 @@ public class CurseAssignment {
         }
     }
 
-    private CurseType pickRandom(RandomSource rng) {
+    private PlayerCurseType pickRandom(RandomSource rng) {
         return POOL[rng.nextInt(POOL.length)];
     }
 }

@@ -9,19 +9,29 @@ import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.util.LazyOptional;
-import net.soldierzoom.misfortune.curse.main.CurseComponent;
-import net.soldierzoom.misfortune.curse.main.CurseType;
-import net.soldierzoom.misfortune.curse.main.ICurse;
+import net.soldierzoom.misfortune.curse.main.*;
 
 public class CurseCapability {
-    public static final Capability<ICurse> CURSE = CapabilityManager.get(new CapabilityToken<>() {
-    });
-    public static final ResourceLocation KEY = ResourceLocation.fromNamespaceAndPath("misfortune", "curse");
+    public static final Capability<ICurse<PlayerCurseType>> PLAYER_CURSE = CapabilityManager.get(new CapabilityToken<>() {});
+    public static final Capability<ICurse<ItemCurseType>> ITEM_CURSE = CapabilityManager.get(new CapabilityToken<>() {});
+
+    public static final ResourceLocation PLAYER_KEY = ResourceLocation.fromNamespaceAndPath("misfortune", "player_curse");
+    public static final ResourceLocation ITEM_KEY = ResourceLocation.fromNamespaceAndPath("misfortune", "item_curse");
 
     // Provider that gets attached to the Player
-    public static class Provider implements ICapabilitySerializable<CompoundTag> {
-        private final CurseComponent backend = new CurseComponent();
-        private final LazyOptional<ICurse> opt = LazyOptional.of(() -> backend);
+    public static class Provider<E extends Enum<E> & CurseType> implements ICapabilitySerializable<CompoundTag> {
+        private final Class<E> curseClass;
+        private final Capability<? extends ICurse<? extends Enum<? extends Enum<?>>>> CURSE;
+        private final CurseComponent<E> backend;
+        private final LazyOptional<ICurse<E>> opt;
+
+        public Provider(Class<E> curseClass) {
+            this.curseClass = curseClass;
+            CURSE = ((Class<?>) curseClass == PlayerCurseType.class) ? PLAYER_CURSE : ITEM_CURSE;
+            backend = new CurseComponent<>(curseClass);
+            opt = LazyOptional.of(() -> backend);
+        }
+
 
         @Override
         public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
@@ -37,7 +47,7 @@ public class CurseCapability {
 
         @Override
         public void deserializeNBT(CompoundTag nbt) {
-            backend.set(CurseType.fromId(nbt.getString("curse")));
+            backend.set(CurseType.fromId(nbt.getString("curse"),curseClass));
         }
     }
 }

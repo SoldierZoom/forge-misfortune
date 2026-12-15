@@ -12,6 +12,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.soldierzoom.misfortune.Misfortune;
 import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
 import net.soldierzoom.misfortune.curse.main.CurseType;
+import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
 
 @Mod.EventBusSubscriber(modid = Misfortune.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ModEvents {
@@ -30,7 +31,7 @@ public class ModEvents {
     public static void onCurseChange(CurseChangedEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player)) return;
 
-        if(event.getCurse()==CurseType.BLINDNESS) {
+        if(event.getCurse()==PlayerCurseType.BLINDNESS) {
             player.addEffect(PERMA_BLINDNESS);
         } else {
             player.removeEffect(MobEffects.BLINDNESS);
@@ -40,7 +41,7 @@ public class ModEvents {
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if(PlayerCurse.get(player).get()==CurseType.BLINDNESS) {
+        if(PlayerCurse.get(player).get()==PlayerCurseType.BLINDNESS) {
             player.addEffect(PERMA_BLINDNESS);
         }
     }
@@ -49,7 +50,7 @@ public class ModEvents {
     public static void onEffectsClear(MobEffectEvent.Remove event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
-        if(PlayerCurse.get(player).get()==CurseType.BLINDNESS&&event.getEffect()==MobEffects.BLINDNESS) {
+        if(PlayerCurse.get(player).get()==PlayerCurseType.BLINDNESS&&event.getEffect()==MobEffects.BLINDNESS) {
             event.setCanceled(true);
         }
     }
