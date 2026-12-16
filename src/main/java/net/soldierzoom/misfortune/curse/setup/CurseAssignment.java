@@ -10,6 +10,9 @@ import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
 import net.soldierzoom.misfortune.network.ModNetwork;
 import net.soldierzoom.misfortune.network.S2C_CurseSyncPacket;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class CurseAssignment {
     private static final PlayerCurseType[] POOL = {
             PlayerCurseType.BLINDNESS,
@@ -22,12 +25,13 @@ public class CurseAssignment {
         if (!(e.getEntity() instanceof ServerPlayer sp)) return;
 
         if (!PlayerCurse.isAssigned(sp)) {
-            PlayerCurseType picked = pickRandom(sp.getRandom());
+            Set<PlayerCurseType> picked = new HashSet<>();
+            picked.add(pickRandom(sp.getRandom()));
             PlayerCurse.setAndSync(picked, sp);
         } else {
             //update client
             ModNetwork.sendToClient(
-                    new S2C_CurseSyncPacket(PlayerCurse.get(sp).get()),
+                    new S2C_CurseSyncPacket(PlayerCurse.get(sp).getAll()),
                     sp
             );
         }

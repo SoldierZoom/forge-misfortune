@@ -1,19 +1,48 @@
 package net.soldierzoom.misfortune.curse.main;
 
-public class CurseComponent<E extends Enum<E> & CurseType> implements ICurse<E> {
-    private final E NONE;
-    private E curse;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
-    public CurseComponent(Class<E> enumClass,E type) {
-        NONE = CurseType.fromId(enumClass);
-        curse = type;
+public class CurseComponent<E extends Enum<E> & CurseType> {
+    private final Set<E> curses = new HashSet<>();
+    private final int limit;//how many curses
+
+    public CurseComponent(int limit,E type) {
+        this.limit=limit;
+        add(type);
     }
 
-    public CurseComponent(Class<E> enumClass) {
-        this(enumClass,CurseType.fromId(enumClass));
+    public CurseComponent(int limit) {
+        this(limit,null);
     }
 
-    @Override public E get() { return curse; }
-    @Override public void set(E type) { this.curse = (type == null ? NONE : type); }
-    @Override public boolean isAssigned() { return curse != NONE; }
+    public CurseComponent() {
+        this(-1);//-1 indicates no limit
+    }
+
+    public boolean has(E type) {return curses.contains(type);}
+
+    public void clear() {curses.clear();}
+
+    public void set (Collection<E> types) {
+        clear();
+        curses.addAll(types);
+    }
+
+    public boolean add(E type) {
+        if (type == null || curses.contains(type)) return false;
+        if (curses.size()==limit) return false;
+
+        return curses.add(type);
+    }
+
+    public boolean remove(E type) {
+        if(type == null || !curses.contains(type)) return false;
+        return curses.remove(type);
+    }
+
+    public Set<E> getAll() {return curses;}
+
+    public boolean isEmpty() {return curses.isEmpty();}
 }

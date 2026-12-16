@@ -14,11 +14,7 @@ public interface CurseType {
         for(E type: enumClass.getEnumConstants()) {
             if(type.id().equals(id)) return type;
         }
-        //if id invalid returns fallback enum NONE
-        for (E type : enumClass.getEnumConstants()) {
-            if (type.id().equals("none")) return type;
-        }
-        //throws error if NONE doesn't exist in enum class
+        //throws error if doesn't exist in enum class
         throw new IllegalArgumentException("Unknown curse id '" + id + "' for " + enumClass.getSimpleName());
     }
 

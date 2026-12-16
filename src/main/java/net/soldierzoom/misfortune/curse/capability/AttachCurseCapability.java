@@ -12,8 +12,8 @@ import net.soldierzoom.misfortune.item.ModItems;
 public class AttachCurseCapability {
     @SubscribeEvent
     public void onAttachCapabilities(AttachCapabilitiesEvent<Entity> e) {
-        if (e.getObject() instanceof Player) {
-            e.addCapability(CurseCapability.PLAYER_KEY, new CurseCapability.Provider<>(PlayerCurseType.class));
+        if (e.getObject() instanceof Player) {//adds empty curse capability to player with limit of 1
+            e.addCapability(CurseCapability.PLAYER_KEY, new CurseCapability.Provider<>(PlayerCurseType.class,1));
         }
     }
 
@@ -21,11 +21,8 @@ public class AttachCurseCapability {
     public void onAttachItemCapabilities(AttachCapabilitiesEvent<ItemStack> event) {
         ItemStack stack = event.getObject();
 
-        if (stack.is(ModItems.ONE_RING.get())) {
-            event.addCapability(
-                    CurseCapability.ITEM_KEY,
-                    new CurseCapability.Provider<>(ItemCurseType.class,ItemCurseType.ONE_RING)
-            );
+        if (stack.is(ModItems.ONE_RING.get())) {//adds item curse capability to one ring with one ring curse
+            event.addCapability(CurseCapability.ITEM_KEY, new CurseCapability.Provider<>(ItemCurseType.class, 1,ItemCurseType.ONE_RING));
         }
     }
 }
