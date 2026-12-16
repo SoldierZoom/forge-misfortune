@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.event.sound.PlaySoundEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.event.TickEvent;
@@ -35,6 +36,7 @@ public class ModClientEvents {
     }
 
     //blindness curse
+    //toggle blindness shader
     @SubscribeEvent
     public static void onCurseChange(CurseChangedEvent event) {
         Minecraft mc = Minecraft.getInstance();
@@ -47,7 +49,26 @@ public class ModClientEvents {
     public static void onLoggedIn(ClientPlayerNetworkEvent.LoggingIn event) {
         toggleBlindShader(Minecraft.getInstance());
     }
+    //apply fog
+    @SubscribeEvent
+    public static void onRenderFog(ViewportEvent.RenderFog event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !PlayerCurse.get(mc.player).has(PlayerCurseType.BLINDNESS)) return;
+        event.setNearPlaneDistance(0.05F);
+        event.setFarPlaneDistance(8.0F);
+        event.setCanceled(true);
+    }
+    //set colour to black
+    @SubscribeEvent
+    public static void onComputeFogColor(ViewportEvent.ComputeFogColor event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !PlayerCurse.get(mc.player).has(PlayerCurseType.BLINDNESS)) return;
 
+        event.setRed(0.0F);
+        event.setGreen(0.0F);
+        event.setBlue(0.0F);
+    }
+    //reapply shader on camera change
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
@@ -69,6 +90,7 @@ public class ModClientEvents {
 
 
     //deafness curse
+    //stops all sounds from playing unless background music
     @SubscribeEvent
     public static void onPlaySound(PlaySoundEvent event) {
         Minecraft mc = Minecraft.getInstance();
@@ -83,6 +105,7 @@ public class ModClientEvents {
     }
 
     //can't feel curse
+    //stops rendering health & food gui
     @SubscribeEvent
     public static void onRenderOverlay(RenderGuiOverlayEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();

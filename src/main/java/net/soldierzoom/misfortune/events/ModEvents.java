@@ -13,42 +13,4 @@ import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
 
 @Mod.EventBusSubscriber(modid = Misfortune.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ModEvents {
-    private static final MobEffectInstance PERMA_BLINDNESS = new MobEffectInstance(
-            MobEffects.BLINDNESS,
-            MobEffectInstance.INFINITE_DURATION,
-            0,
-            false,
-            false,
-            false
-    );
-
-    //blindness curse
-    //applies blindness upon curse change
-    @SubscribeEvent
-    public static void onCurseChange(CurseChangedEvent event) {
-        if (!(event.getPlayer() instanceof ServerPlayer player)) return;
-
-        if(event.getCurses().contains(PlayerCurseType.BLINDNESS)) {
-            player.addEffect(PERMA_BLINDNESS);
-        } else {
-            player.removeEffect(MobEffects.BLINDNESS);
-        }
-    }
-    //reapply on respawn
-    @SubscribeEvent
-    public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if(PlayerCurse.get(player).has(PlayerCurseType.BLINDNESS)) {
-            player.addEffect(PERMA_BLINDNESS);
-        }
-    }
-    //re-add blindness when any effects removed
-    @SubscribeEvent
-    public static void onEffectsClear(MobEffectEvent.Remove event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
-
-        if(PlayerCurse.get(player).has(PlayerCurseType.BLINDNESS)&&event.getEffect()==MobEffects.BLINDNESS) {
-            event.setCanceled(true);
-        }
-    }
 }
