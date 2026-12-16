@@ -24,6 +24,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.MURKWOOD_DOOR,"item");
         simpleBlockItem(ModBlocks.MURKWOOD_SAPLING);
         fenceItem(ModBlocks.MURKWOOD_FENCE,ModBlocks.MURKWOOD_PLANKS);
+
+        simpleItem(ModItems.ONE_RING);
     }
 
     private ItemModelBuilder simpleItem(RegistryObject<Item> item) {

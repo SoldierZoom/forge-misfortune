@@ -17,6 +17,9 @@ public class ModItems {
     public static final RegistryObject<Item> HAUNTED_CRESCENT =
             ITEMS.register("haunted_crescent",() -> new Item(new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> ONE_RING =
+            ITEMS.register("one_ring",() -> new Item(new Item.Properties().stacksTo(1)));
+
 
 
 

@@ -4,9 +4,13 @@ public class CurseComponent<E extends Enum<E> & CurseType> implements ICurse<E> 
     private final E NONE;
     private E curse;
 
-    public CurseComponent(Class<E> enumClass) {
+    public CurseComponent(Class<E> enumClass,E type) {
         NONE = CurseType.fromId(enumClass);
-        curse = NONE;
+        curse = type;
+    }
+
+    public CurseComponent(Class<E> enumClass) {
+        this(enumClass,CurseType.fromId(enumClass));
     }
 
     @Override public E get() { return curse; }

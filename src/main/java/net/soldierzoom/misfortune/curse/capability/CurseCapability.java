@@ -25,11 +25,15 @@ public class CurseCapability {
         private final CurseComponent<E> backend;
         private final LazyOptional<ICurse<E>> opt;
 
-        public Provider(Class<E> curseClass) {
+        public Provider(Class<E> curseClass, E type) {
             this.curseClass = curseClass;
             CURSE = ((Class<?>) curseClass == PlayerCurseType.class) ? PLAYER_CURSE : ITEM_CURSE;
-            backend = new CurseComponent<>(curseClass);
+            backend = new CurseComponent<>(curseClass, type);
             opt = LazyOptional.of(() -> backend);
+        }
+
+        public Provider(Class<E> curseClass) {
+            this(curseClass,CurseType.fromId(curseClass));
         }
 
 
