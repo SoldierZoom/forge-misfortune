@@ -18,10 +18,6 @@ public interface CurseType {
         throw new IllegalArgumentException("Unknown curse id '" + id + "' for " + enumClass.getSimpleName());
     }
 
-    static <E extends Enum<E> & CurseType> E fromId(Class<E> enumClass) {
-        return fromId("none",enumClass);
-    }
-
     default ResourceLocation rl(String modid) {
         return ResourceLocation.fromNamespaceAndPath(modid, id());
     }

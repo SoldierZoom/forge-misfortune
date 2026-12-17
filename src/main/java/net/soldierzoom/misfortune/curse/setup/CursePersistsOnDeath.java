@@ -3,6 +3,7 @@ package net.soldierzoom.misfortune.curse.setup;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.soldierzoom.misfortune.curse.capability.ItemCurse;
 import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
 import net.soldierzoom.misfortune.curse.main.CurseComponent;
 import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
@@ -29,7 +30,7 @@ public class CursePersistsOnDeath {
         if (!(e.getEntity() instanceof ServerPlayer sp)) return;
 
         ModNetwork.sendToClient(
-                new S2C_CurseSyncPacket(PlayerCurse.get(sp).getAll()),
+                new S2C_CurseSyncPacket(PlayerCurse.get(sp).getAll(),ItemCurse.get(sp).getAll()),
                 sp
         );
     }

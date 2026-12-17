@@ -59,3 +59,4 @@ public class CurseComponent<E extends Enum<E> & CurseType> {
 
     public boolean isEmpty() {return curses.isEmpty();}
 }
+

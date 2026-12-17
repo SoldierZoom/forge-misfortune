@@ -4,6 +4,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.soldierzoom.misfortune.curse.capability.ItemCurse;
 import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
 import net.soldierzoom.misfortune.curse.main.CurseType;
 import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
@@ -31,7 +32,7 @@ public class CurseAssignment {
         } else {
             //update client
             ModNetwork.sendToClient(
-                    new S2C_CurseSyncPacket(PlayerCurse.get(sp).getAll()),
+                    new S2C_CurseSyncPacket(PlayerCurse.get(sp).getAll(),ItemCurse.get(sp).getAll()),
                     sp
             );
         }

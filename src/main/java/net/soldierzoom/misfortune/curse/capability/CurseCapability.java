@@ -18,8 +18,8 @@ import net.soldierzoom.misfortune.curse.main.*;
 import java.util.Set;
 
 public class CurseCapability {
-    public static final Capability<CurseComponent<PlayerCurseType>> PLAYER_CURSE = CapabilityManager.get(new CapabilityToken<>() {});
-    public static final Capability<CurseComponent<ItemCurseType>> ITEM_CURSE = CapabilityManager.get(new CapabilityToken<>() {});
+    public static final Capability<PlayerCurseComponent> PLAYER_CURSE = CapabilityManager.get(new CapabilityToken<>() {});
+    public static final Capability<ItemCurseComponent> ITEM_CURSE = CapabilityManager.get(new CapabilityToken<>() {});
 
     public static final ResourceLocation PLAYER_KEY = ResourceLocation.fromNamespaceAndPath(Misfortune.MOD_ID, "player_curse");
     public static final ResourceLocation ITEM_KEY = ResourceLocation.fromNamespaceAndPath(Misfortune.MOD_ID, "item_curse");

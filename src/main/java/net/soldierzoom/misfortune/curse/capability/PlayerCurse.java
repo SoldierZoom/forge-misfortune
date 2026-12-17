@@ -34,7 +34,7 @@ public class PlayerCurse {
 
         //sync with client
         ModNetwork.sendToClient(
-                new S2C_CurseSyncPacket(curses),
+                new S2C_CurseSyncPacket(curses,ItemCurse.get(sp).getAll()),
                 sp
         );
 

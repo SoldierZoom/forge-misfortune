@@ -23,9 +23,6 @@ public class S2C_CurseSyncPacket {
         if(activeItemCurses!=null) this.playerCurses.addAll(playerCurses);
         if(activeItemCurses!=null) this.activeItemCurses.addAll(activeItemCurses);
     }
-    public S2C_CurseSyncPacket(Set<PlayerCurseType> playerCurses) {
-        this(playerCurses,null);
-    }
 
 
     public S2C_CurseSyncPacket(FriendlyByteBuf buffer) {

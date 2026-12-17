@@ -30,9 +30,11 @@ public class ItemCurse {
 
     private static void sync(ServerPlayer sp) {
         var curses = get(sp).getAll();
+        System.out.println("Curses: " + curses);
         //sync with client
         ModNetwork.sendToClient(
-                new S2C_CurseSyncPacket(null,curses),
+
+                new S2C_CurseSyncPacket(PlayerCurse.get(sp).getAll(),curses),
                 sp
         );
     }
