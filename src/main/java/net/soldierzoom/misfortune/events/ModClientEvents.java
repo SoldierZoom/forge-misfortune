@@ -68,25 +68,6 @@ public class ModClientEvents {
         event.setGreen(0.0F);
         event.setBlue(0.0F);
     }
-    //reapply shader on camera change
-    @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) {
-            lastCameraType = null;
-            return;
-        }
-
-        CameraType current = mc.options.getCameraType();
-        //loads blind shader if camera changed perspectives and shader is active
-        if (lastCameraType != null && current != lastCameraType && shaderActive) {
-            mc.gameRenderer.loadEffect(BLIND_SHADER);
-        }
-
-        lastCameraType = current;
-    }
 
 
     //deafness curse
@@ -121,5 +102,25 @@ public class ModClientEvents {
             }
         }
     }
+    //client tick
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;//skip end phase
 
+
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) {//skip if player null
+            lastCameraType = null;
+            return;
+        }
+
+        //BLINDNESS CURSE
+        //reapply shader on camera change
+        CameraType current = mc.options.getCameraType();
+        //loads blind shader if camera changed perspectives and shader is active
+        if (lastCameraType != null && current != lastCameraType && shaderActive) {
+            mc.gameRenderer.loadEffect(BLIND_SHADER);
+        }
+        lastCameraType = current;
+    }
 }

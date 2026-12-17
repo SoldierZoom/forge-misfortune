@@ -12,8 +12,9 @@ import net.soldierzoom.misfortune.item.ModItems;
 public class AttachCurseCapability {
     @SubscribeEvent
     public void onAttachCapabilities(AttachCapabilitiesEvent<Entity> e) {
-        if (e.getObject() instanceof Player) {//adds empty curse capability to player with limit of 1
+        if (e.getObject() instanceof Player) {//adds empty player curse capability to player with limit of 1 and empty item capability with no limit
             e.addCapability(CurseCapability.PLAYER_KEY, new CurseCapability.Provider<>(PlayerCurseType.class,1));
+            e.addCapability(CurseCapability.ITEM_KEY, new CurseCapability.Provider<>(ItemCurseType.class));
         }
     }
 

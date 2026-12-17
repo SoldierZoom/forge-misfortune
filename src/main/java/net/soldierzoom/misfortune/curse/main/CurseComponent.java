@@ -27,22 +27,35 @@ public class CurseComponent<E extends Enum<E> & CurseType> {
 
     public void set (Collection<E> types) {
         clear();
-        curses.addAll(types);
+        addAll(types);
     }
 
     public boolean add(E type) {
-        if (type == null || curses.contains(type)) return false;
+        if (type == null) return false;
         if (curses.size()==limit) return false;
 
         return curses.add(type);
     }
 
+    public boolean addAll(Collection<E> types) {
+        Set<E> copy = new HashSet<>(curses);
+        for (E type : types) {
+            if(!add(type)) {
+                set(copy);
+                return false;
+            }
+        }
+        return true;
+    }
+
     public boolean remove(E type) {
-        if(type == null || !curses.contains(type)) return false;
+        if(type == null) return false;
         return curses.remove(type);
     }
 
     public Set<E> getAll() {return curses;}
+    //returns 1 curse type if limit is 1 and not empty (items currently are limited to one curse so just simpler)
+    public E get() {if (isEmpty()||limit!=1) return null; return curses.iterator().next();}
 
     public boolean isEmpty() {return curses.isEmpty();}
 }
