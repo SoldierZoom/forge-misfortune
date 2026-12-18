@@ -14,15 +14,6 @@ public class PlayerUnequippedCursedItemEvent extends Event {
         this.player = player;
         this.item = item;
         this.slot = slot;
-
-        //cancel event if switching between hands
-        if(!slot.isArmor()) {
-            for(ItemStack i: player.getHandSlots()) {
-                if(i == item) {
-                    this.setCanceled(true);
-                }
-            }
-        }
     }
 
     public ItemStack getItem() {return this.item;}

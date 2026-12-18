@@ -2,10 +2,13 @@ package net.soldierzoom.misfortune.events;
 
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.event.sound.PlaySoundEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
@@ -13,9 +16,14 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.soldierzoom.misfortune.Misfortune;
+import net.soldierzoom.misfortune.curse.capability.ItemCurse;
 import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
 import net.soldierzoom.misfortune.curse.main.CurseComponent;
+import net.soldierzoom.misfortune.curse.main.ItemCurseType;
 import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
+import net.soldierzoom.misfortune.mixin.EntityRendererAccessor;
+
+import java.util.List;
 
 @Mod.EventBusSubscriber(modid = Misfortune.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ModClientEvents {
@@ -102,6 +110,39 @@ public class ModClientEvents {
             }
         }
     }
+
+
+    //one ring curse
+    @SubscribeEvent
+    public static void beforeRenderPlayer(RenderPlayerEvent.Pre event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return;
+        CurseComponent<ItemCurseType> curse = ItemCurse.get(mc.player);
+        if (curse == null) return;
+
+        if (curse.has(ItemCurseType.ONE_RING)) {
+            var renderer = event.getRenderer();
+            //make skin invisible
+            var model = renderer.getModel();
+            List<ModelPart> parts = List.of(
+                    model.head, model.hat, model.body,
+                    model.rightArm, model.leftArm,
+                    model.rightLeg, model.leftLeg,
+                    model.jacket, model.rightSleeve, model.leftSleeve,
+                    model.rightPants, model.leftPants
+            );
+            for (int i = 0; i < parts.size(); i++) {
+                parts.get(i).visible = false;
+            }
+            //remove shadow
+            EntityRendererAccessor accessor = (EntityRendererAccessor) renderer;
+            accessor.misfortune$setShadowRadius(0f);
+        }
+
+    }
+
+
+
     //client tick
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {

@@ -129,7 +129,23 @@ public class ModEvents {
         var activation = ItemCurse.get(stack).get().getActivation();
 
         if(activation.equals(CurseActivation.HELD) &&!slot.isArmor()) {
-            ItemCurse.remove(stack,player);
+            var type = ItemCurse.get(stack).get();
+            Boolean stillHeld = false;
+
+            //check if item went to other hand
+            for (ItemStack hand : player.getHandSlots()) {
+                if (hand.isEmpty()) continue;
+
+                var handCurse = ItemCurse.get(hand);
+                if (handCurse != null && handCurse.has(type)) {
+                    stillHeld = true;
+                    break;
+                }
+            }
+            //if not in either hand removes curse
+            if (!stillHeld) {
+                ItemCurse.remove(stack, player);
+            }
         } else if(activation.equals(CurseActivation.WORN) && slot.isArmor()) {
             ItemCurse.remove(stack,player);
         }
