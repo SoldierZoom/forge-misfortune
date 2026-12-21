@@ -19,7 +19,7 @@ public class HideElytraMixin {
     public void render(PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, LivingEntity pLivingEntity, float pLimbSwing, float pLimbSwingAmount, float pPartialTicks, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch, CallbackInfo ci) {
         if(pLivingEntity instanceof Player p) {
             var curse = ItemCurse.get(p);
-            if(curse!=null&&curse.has(ItemCurseType.ONE_RING)) {
+            if(curse!=null&&curse.has(ItemCurseType.ONE_RING_HELD)) {
                 ci.cancel();
             }
         }

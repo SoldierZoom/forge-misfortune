@@ -1,14 +1,14 @@
-package net.soldierzoom.misfortune.events;
+package net.soldierzoom.misfortune.events.custom;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.eventbus.api.Event;
 
-public class PlayerPickedUpCursedItemEvent extends Event {
+public class PlayerLostCursedItemEvent extends Event {
     private final Player player;
     private final ItemStack item;
 
-    public PlayerPickedUpCursedItemEvent(Player player, ItemStack item) {
+    public PlayerLostCursedItemEvent(Player player, ItemStack item) {
         this.player = player;
         this.item = item;
     }

@@ -18,7 +18,7 @@ public class HideOneRingMixin {
     @Inject(method = "renderItem",at = @At("HEAD"),cancellable = true)
     public void renderItem(LivingEntity pEntity, ItemStack pItemStack, ItemDisplayContext pDisplayContext, boolean pLeftHand, PoseStack pPoseStack, MultiBufferSource pBuffer, int pSeed, CallbackInfo ci) {
         var curse = ItemCurse.get(pItemStack);
-        if(curse!=null&& curse.has(ItemCurseType.ONE_RING)) {
+        if(curse!=null&& curse.has(ItemCurseType.ONE_RING_HELD)) {
             ci.cancel();
         }
     }

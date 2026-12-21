@@ -2,7 +2,6 @@ package net.soldierzoom.misfortune.events;
 
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -21,6 +20,7 @@ import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
 import net.soldierzoom.misfortune.curse.main.CurseComponent;
 import net.soldierzoom.misfortune.curse.main.ItemCurseType;
 import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
+import net.soldierzoom.misfortune.events.custom.CurseChangedEvent;
 import net.soldierzoom.misfortune.mixin.EntityRendererAccessor;
 
 import java.util.List;
@@ -120,7 +120,7 @@ public class ModClientEvents {
         CurseComponent<ItemCurseType> curse = ItemCurse.get(mc.player);
         if (curse == null) return;
 
-        if (curse.has(ItemCurseType.ONE_RING)) {
+        if (curse.has(ItemCurseType.ONE_RING_HELD)) {
             var renderer = event.getRenderer();
             //make skin invisible
             var model = renderer.getModel();

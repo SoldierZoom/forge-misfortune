@@ -1,6 +1,7 @@
 package net.soldierzoom.misfortune.curse.main;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -8,13 +9,17 @@ public class CurseComponent<E extends Enum<E> & CurseType> {
     private final Set<E> curses = new HashSet<>();
     private final int limit;//how many curses
 
-    public CurseComponent(int limit,E type) {
+    public CurseComponent(int limit,Collection<E> types) {
         this.limit=limit;
-        add(type);
+        addAll(types);
+    }
+
+    public CurseComponent(int limit,E type) {
+        this(limit,Collections.singleton(type));
     }
 
     public CurseComponent(int limit) {
-        this(limit,null);
+        this(limit, Collections.emptySet());
     }
 
     public CurseComponent() {

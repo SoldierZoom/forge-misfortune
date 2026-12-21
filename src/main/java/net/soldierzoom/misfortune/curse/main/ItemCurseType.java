@@ -1,7 +1,7 @@
 package net.soldierzoom.misfortune.curse.main;
 
 public enum ItemCurseType implements CurseType {
-    ONE_RING(CurseActivation.HELD);
+    ONE_RING_HELD(CurseActivation.HELD),ONE_RING_INV(CurseActivation.INVENTORY);
 
     private final CurseActivation activation;
 

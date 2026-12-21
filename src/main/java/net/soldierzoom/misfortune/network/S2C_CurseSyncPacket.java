@@ -9,7 +9,7 @@ import net.soldierzoom.misfortune.curse.capability.ItemCurse;
 import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
 import net.soldierzoom.misfortune.curse.main.ItemCurseType;
 import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
-import net.soldierzoom.misfortune.events.CurseChangedEvent;
+import net.soldierzoom.misfortune.events.custom.CurseChangedEvent;
 
 import java.util.HashSet;
 import java.util.Set;

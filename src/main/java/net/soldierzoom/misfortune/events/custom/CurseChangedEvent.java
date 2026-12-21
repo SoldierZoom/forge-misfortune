@@ -1,4 +1,4 @@
-package net.soldierzoom.misfortune.events;
+package net.soldierzoom.misfortune.events.custom;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.eventbus.api.Event;

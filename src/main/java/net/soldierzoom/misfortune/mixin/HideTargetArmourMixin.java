@@ -3,7 +3,6 @@ package net.soldierzoom.misfortune.mixin;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.soldierzoom.misfortune.curse.capability.ItemCurse;
@@ -21,7 +20,7 @@ public class HideTargetArmourMixin {
     public void render(PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, LivingEntity pLivingEntity, float pLimbSwing, float pLimbSwingAmount, float pPartialTicks, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch, CallbackInfo ci) {
         if(pLivingEntity instanceof Player p) {
             var curse = ItemCurse.get(p);
-            if(curse!=null&&curse.has(ItemCurseType.ONE_RING)) {
+            if(curse!=null&&curse.has(ItemCurseType.ONE_RING_HELD)) {
                 ci.cancel();
             }
         }
