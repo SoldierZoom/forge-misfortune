@@ -18,11 +18,7 @@ public class CurseEventTracker {
     private static final Map<UUID, Map<ItemCurseType, ItemStack>> previousCurses = new HashMap<>();
 
     //checks inv + offhand for cursed items
-    public void TrackInventory(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-        if (!(event.player instanceof ServerPlayer player)) return;
-        if (player.tickCount % 10 != 0) return;//check every 10 ticks
-
+    public void TrackInventory(ServerPlayer player) {
         Map<ItemCurseType,ItemStack> current = new HashMap<>();
         Set<ItemStack> items = new HashSet<>(player.getInventory().items);
         items.add(player.getOffhandItem());
@@ -58,8 +54,7 @@ public class CurseEventTracker {
     }
     //checks armour + hands for cursed items
     public void TrackEquipment(LivingEquipmentChangeEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
-
+        var player = (ServerPlayer) event.getEntity();
         var oldStack = event.getFrom();
         var newStack = event.getTo();
         var slot = event.getSlot();

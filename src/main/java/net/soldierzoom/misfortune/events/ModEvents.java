@@ -21,12 +21,18 @@ public class ModEvents {
 
     @SubscribeEvent
     public static void onEquipmentChanged(LivingEquipmentChangeEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer)) return;
+
         tracker.TrackEquipment(event);
     }
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        tracker.TrackInventory(event);
+        if (event.phase != TickEvent.Phase.END) return;
+        if (!(event.player instanceof ServerPlayer player)) return;
+        if (player.tickCount % 10 != 0) return;//check every 10 ticks
+
+        tracker.TrackInventory(player);
     }
 
     //Item curse Events

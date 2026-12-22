@@ -4,6 +4,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.MinecraftForge;
 import net.soldierzoom.misfortune.curse.main.CurseComponent;
+import net.soldierzoom.misfortune.curse.main.PlayerCurseComponent;
 import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
 import net.soldierzoom.misfortune.events.custom.CurseChangedEvent;
 import net.soldierzoom.misfortune.network.ModNetwork;
@@ -12,13 +13,13 @@ import net.soldierzoom.misfortune.network.S2C_CurseSyncPacket;
 import java.util.Set;
 
 public class PlayerCurse {
-    public static CurseComponent<PlayerCurseType> get(Player p) {
+    public static PlayerCurseComponent get(Player p) {
         return p.getCapability(CurseCapability.PLAYER_CURSE).orElseThrow(
                 () -> new IllegalStateException("Curse capability missing on player!")
         );
     }
 
-    public static CurseComponent<PlayerCurseType> getOrNull(Player p) {
+    public static PlayerCurseComponent getOrNull(Player p) {
         return p.getCapability(CurseCapability.PLAYER_CURSE).orElse(null);
     }
 
