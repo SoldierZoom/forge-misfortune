@@ -1,23 +1,81 @@
 package net.soldierzoom.misfortune.events;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.item.ItemTossEvent;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.soldierzoom.misfortune.Misfortune;
+import net.soldierzoom.misfortune.curse.CurseSetup;
+import net.soldierzoom.misfortune.curse.behaviour.server.OneRingCurse;
+import net.soldierzoom.misfortune.curse.capability.AttachCurseCapability;
+import net.soldierzoom.misfortune.curse.capability.CurseCapability;
 import net.soldierzoom.misfortune.curse.capability.ItemCurse;
+import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
 import net.soldierzoom.misfortune.curse.main.CurseActivation;
+import net.soldierzoom.misfortune.curse.main.ItemCurseType;
+import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
 import net.soldierzoom.misfortune.events.custom.PlayerEquippedCursedItemEvent;
 import net.soldierzoom.misfortune.events.custom.PlayerLostCursedItemEvent;
 import net.soldierzoom.misfortune.events.custom.PlayerPickedUpCursedItemEvent;
 import net.soldierzoom.misfortune.events.custom.PlayerUnequippedCursedItemEvent;
+import net.soldierzoom.misfortune.item.ModItems;
+import net.soldierzoom.misfortune.network.ModNetwork;
+import net.soldierzoom.misfortune.network.S2C_CurseSyncPacket;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 @Mod.EventBusSubscriber(modid = Misfortune.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ModEvents {
     //tracks my custom curse related events
     private static final CurseEventTracker tracker = new CurseEventTracker();
+
+    @SubscribeEvent
+    public static void onAttachCapabilities(AttachCapabilitiesEvent<Entity> event) {
+        if (!(event.getObject() instanceof Player)) return;
+
+        AttachCurseCapability.player(event);
+    }
+
+    @SubscribeEvent
+    public static void onAttachItemCapabilities(AttachCapabilitiesEvent<ItemStack> event) {
+        AttachCurseCapability.items(event);
+    }
+
+    @SubscribeEvent
+    public static void onClone(PlayerEvent.Clone event) {
+        CurseSetup.clone(event);
+    }
+
+    @SubscribeEvent
+    public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer sp)) return;
+
+        CurseSetup.syncClient(sp);
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer sp)) return;
+
+        CurseSetup.login(sp);
+    }
+
+    @SubscribeEvent
+    public static void onToss(ItemTossEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player) || !player.isAlive()) return;
+        var item = event.getEntity().getItem();
+
+        if(item.is(ModItems.ONE_RING.get())) OneRingCurse.toss(event);
+    }
 
     @SubscribeEvent
     public static void onEquipmentChanged(LivingEquipmentChangeEvent event) {
@@ -31,8 +89,10 @@ public class ModEvents {
         if (event.phase != TickEvent.Phase.END) return;
         if (!(event.player instanceof ServerPlayer player)) return;
         if (player.tickCount % 10 != 0) return;//check every 10 ticks
+        var itemCurse = ItemCurse.get(player);
 
         tracker.TrackInventory(player);
+        OneRingCurse.tick(player,itemCurse);
     }
 
     //Item curse Events

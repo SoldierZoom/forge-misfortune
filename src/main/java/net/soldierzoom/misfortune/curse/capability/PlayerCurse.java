@@ -3,6 +3,7 @@ package net.soldierzoom.misfortune.curse.capability;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.MinecraftForge;
+import net.soldierzoom.misfortune.curse.CurseSetup;
 import net.soldierzoom.misfortune.curse.main.CurseComponent;
 import net.soldierzoom.misfortune.curse.main.PlayerCurseComponent;
 import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
@@ -34,10 +35,6 @@ public class PlayerCurse {
         MinecraftForge.EVENT_BUS.post(new CurseChangedEvent(sp, curses));
 
         //sync with client
-        ModNetwork.sendToClient(
-                new S2C_CurseSyncPacket(curses,ItemCurse.get(sp).getAll()),
-                sp
-        );
-
+        CurseSetup.syncCurses(sp);
     }
 }

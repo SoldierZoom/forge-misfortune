@@ -1,15 +1,14 @@
-package net.soldierzoom.misfortune.curse.behaviour;
+package net.soldierzoom.misfortune.curse.behaviour.client;
 
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
-import net.minecraftforge.client.event.RenderPlayerEvent;
-import net.soldierzoom.misfortune.curse.main.ItemCurseType;
+import net.minecraft.world.entity.player.Player;
+import net.soldierzoom.misfortune.curse.behaviour.server.OneRingCurse;
 import net.soldierzoom.misfortune.mixin.EntityRendererAccessor;
 
 import java.util.List;
 
-public class OneRingCurse {
-
+public class OneRingCurseClient {
     //make player invis when holding ring
     public static void renderPlayer(PlayerRenderer renderer) {
         //make skin invisible

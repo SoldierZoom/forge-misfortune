@@ -1,17 +1,15 @@
-package net.soldierzoom.misfortune.curse.behaviour;
+package net.soldierzoom.misfortune.curse.behaviour.client;
 
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.soldierzoom.misfortune.Misfortune;
-import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
-import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
 
-public class BlindnessCurse {
-    private static boolean shaderActive = false;
-    private static CameraType lastCameraType;
-    private static final ResourceLocation BLIND_SHADER =
+public class BlindnessCurseClient {
+    private boolean shaderActive = false;
+    public CameraType lastCameraType;
+    private final ResourceLocation BLIND_SHADER =
             ResourceLocation.fromNamespaceAndPath(Misfortune.MOD_ID, "shaders/post/blind.json");
 
     //helper func
@@ -43,11 +41,6 @@ public class BlindnessCurse {
         event.setBlue(0.0F);
     }
     public void tick(Minecraft mc) {
-        if (mc.player == null) {//skip if player null
-            lastCameraType = null;
-            return;
-        }
-
         //reapply shader on camera change
         CameraType current = mc.options.getCameraType();
         //loads blind shader if camera changed perspectives and shader is active

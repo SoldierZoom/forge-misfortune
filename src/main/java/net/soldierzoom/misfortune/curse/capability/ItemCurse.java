@@ -3,6 +3,7 @@ package net.soldierzoom.misfortune.curse.capability;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.soldierzoom.misfortune.curse.CurseSetup;
 import net.soldierzoom.misfortune.curse.main.CurseComponent;
 import net.soldierzoom.misfortune.curse.main.ItemCurseComponent;
 import net.soldierzoom.misfortune.curse.main.ItemCurseType;
@@ -22,22 +23,11 @@ public class ItemCurse {
 
     public static void transfer(ItemCurseType c, ServerPlayer sp) {
         get(sp).add(c);
-        sync(sp);
+        CurseSetup.syncCurses(sp);
     }
 
     public static void remove(ItemCurseType c, ServerPlayer sp) {
         get(sp).remove(c);
-        sync(sp);
-    }
-
-    private static void sync(ServerPlayer sp) {
-        var curses = get(sp).getAll();
-        System.out.println("Curses: " + curses);
-        //sync with client
-        ModNetwork.sendToClient(
-
-                new S2C_CurseSyncPacket(PlayerCurse.get(sp).getAll(),curses),
-                sp
-        );
+        CurseSetup.syncCurses(sp);
     }
 }

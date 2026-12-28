@@ -1,12 +1,9 @@
-package net.soldierzoom.misfortune.curse.behaviour;
+package net.soldierzoom.misfortune.curse.behaviour.client;
 
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
-import net.soldierzoom.misfortune.curse.main.CurseComponent;
-import net.soldierzoom.misfortune.curse.main.PlayerCurseComponent;
-import net.soldierzoom.misfortune.curse.main.PlayerCurseType;
 
-public class CantFeelCurse {
+public class CantFeelCurseClient {
     //stops rendering health & food gui
     public static void renderOverlay(RenderGuiOverlayEvent.Pre event) {
         if (event.getOverlay() == VanillaGuiOverlay.PLAYER_HEALTH.type()

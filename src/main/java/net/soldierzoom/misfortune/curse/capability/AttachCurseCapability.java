@@ -12,20 +12,17 @@ import net.soldierzoom.misfortune.item.ModItems;
 import java.util.List;
 
 public class AttachCurseCapability {
-    @SubscribeEvent
-    public void onAttachCapabilities(AttachCapabilitiesEvent<Entity> e) {
-        if (e.getObject() instanceof Player) {//adds empty player curse capability to player with limit of 1 and empty item capability with no limit
-            e.addCapability(CurseCapability.PLAYER_KEY, new CurseCapability.PlayerProvider(1));
-            e.addCapability(CurseCapability.ITEM_KEY, new CurseCapability.ItemProvider());
-        }
+    public static void player(AttachCapabilitiesEvent<Entity> e) {
+        //adds empty player curse capability to player with limit of 1 and empty item capability with no limit
+        e.addCapability(CurseCapability.PLAYER_KEY, new CurseCapability.PlayerProvider(1));
+        e.addCapability(CurseCapability.ITEM_KEY, new CurseCapability.ItemProvider());
     }
 
-    @SubscribeEvent
-    public void onAttachItemCapabilities(AttachCapabilitiesEvent<ItemStack> event) {
-        ItemStack stack = event.getObject();
+    public static void items(AttachCapabilitiesEvent<ItemStack> e) {
+        ItemStack stack = e.getObject();
 
-        if (stack.is(ModItems.ONE_RING.get())) {//adds item curse capability to one ring with one ring curse
-            event.addCapability(CurseCapability.ITEM_KEY, new CurseCapability.ItemProvider(2, List.of(ItemCurseType.ONE_RING_HELD,ItemCurseType.ONE_RING_INV)));
+        if (stack.is(ModItems.ONE_RING.get())) {//adds item curse capability to one ring with two ring curses
+            e.addCapability(CurseCapability.ITEM_KEY, new CurseCapability.ItemProvider(2, List.of(ItemCurseType.ONE_RING_HELD,ItemCurseType.ONE_RING_INV)));
         }
     }
 }

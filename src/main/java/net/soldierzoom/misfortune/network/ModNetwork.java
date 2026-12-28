@@ -24,6 +24,12 @@ public class ModNetwork {
                 .consumerMainThread(S2C_CurseSyncPacket::handle)
                 .add();
 
+        INSTANCE.messageBuilder(S2C_CorruptionSyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2C_CorruptionSyncPacket::encode)
+                .decoder(S2C_CorruptionSyncPacket::new)
+                .consumerMainThread(S2C_CorruptionSyncPacket::handle)
+                .add();
+
     }
 
     //sends msg from server to specified player's client
