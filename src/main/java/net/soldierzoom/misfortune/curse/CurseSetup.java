@@ -19,7 +19,8 @@ public class CurseSetup {
     private static final PlayerCurseType[] POOL = {
             PlayerCurseType.BLINDNESS,
             PlayerCurseType.DEAFNESS,
-            PlayerCurseType.CANT_FEEL
+            PlayerCurseType.CANT_FEEL,
+            PlayerCurseType.ICE
     };
 
     public static void login(ServerPlayer sp) {

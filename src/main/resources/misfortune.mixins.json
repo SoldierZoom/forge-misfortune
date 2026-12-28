@@ -9,6 +9,7 @@
     "HideElytraMixin",
     "HideOneRingMixin",
     "HideTargetArmourMixin",
+    "SkinTintMixin",
     "WitherHeartsMixin"
   ],
   "injectors": {

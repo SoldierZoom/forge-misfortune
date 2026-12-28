@@ -15,6 +15,7 @@ import net.soldierzoom.misfortune.curse.behaviour.client.BlindnessCurseClient;
 import net.soldierzoom.misfortune.curse.behaviour.client.CantFeelCurseClient;
 import net.soldierzoom.misfortune.curse.behaviour.client.DeafnessCurseClient;
 import net.soldierzoom.misfortune.curse.behaviour.client.OneRingCurseClient;
+import net.soldierzoom.misfortune.curse.behaviour.helper.SkinTintHandler;
 import net.soldierzoom.misfortune.curse.behaviour.server.OneRingCurse;
 import net.soldierzoom.misfortune.curse.capability.ItemCurse;
 import net.soldierzoom.misfortune.curse.capability.PlayerCurse;
@@ -34,10 +35,15 @@ public class ModClientEvents {
         if (mc.player == null || mc.player!=event.getPlayer()) return;
 
         blindnessCurse.onCurseChange(event.getCurses().contains(PlayerCurseType.BLINDNESS),mc);
+        SkinTintHandler.clearCache();
     }
     @SubscribeEvent
     public static void onLoggedIn(ClientPlayerNetworkEvent.LoggingIn event) {
         blindnessCurse.toggleBlindShader(Minecraft.getInstance());
+    }
+    @SubscribeEvent
+    public static void onPlayerLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        SkinTintHandler.clearCache();
     }
 
     @SubscribeEvent
