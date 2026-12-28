@@ -8,7 +8,8 @@
     "HideCapeMixin",
     "HideElytraMixin",
     "HideOneRingMixin",
-    "HideTargetArmourMixin"
+    "HideTargetArmourMixin",
+    "WitherHeartsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

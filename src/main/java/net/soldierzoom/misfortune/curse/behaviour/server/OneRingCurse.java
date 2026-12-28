@@ -42,12 +42,12 @@ public class OneRingCurse {
             else if(player.getRandom().nextFloat() < (corruption - 50) / 1000f) selectRing(player);
         }
 
-        if(corruption>=90 && isHeld && player.tickCount % 20 == 0) {//take dmg 1hp/s
-            player.hurt(player.damageSources().wither(), 1.0f);
+        if(corruption>=90 && isHeld && player.tickCount % 30 == 0) {
+            player.hurt(player.damageSources().wither(), 1.0f);//take dmg - 1hp every 1.25 secs
         }
 
-        if(corruption>=99) {
-            //atm only need to know if corruption 100 or not client side so fine for now but might change
+        if(corruption>=89) {
+            //atm only need to know if corruption above 90 or not client side so fine for now but might change
             syncClient(player);
         }
 
