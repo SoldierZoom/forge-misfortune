@@ -42,8 +42,8 @@ public class OneRingCurse {
             else if(player.getRandom().nextFloat() < (corruption - 50) / 1000f) selectRing(player);
         }
 
-        if(corruption>=90 && isHeld) {//wither effect
-            player.addEffect(new MobEffectInstance(MobEffects.WITHER, 20,2,false,false,false));
+        if(corruption>=90 && isHeld && player.tickCount % 20 == 0) {//take dmg 1hp/s
+            player.hurt(player.damageSources().wither(), 1.0f);
         }
 
         if(corruption>=99) {
@@ -51,10 +51,7 @@ public class OneRingCurse {
             syncClient(player);
         }
 
-
-
         System.out.println("Corruption: "+corruption);
-        //TBA whisper sound logic
     }
     public static void toss(ItemTossEvent event) {
         var player = (ServerPlayer) event.getPlayer();

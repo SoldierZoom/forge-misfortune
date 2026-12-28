@@ -2,11 +2,13 @@ package net.soldierzoom.misfortune.events;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.item.ItemTossEvent;
+import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -78,6 +80,18 @@ public class ModEvents {
     }
 
     @SubscribeEvent
+    public static void onLivingChangeTarget(LivingChangeTargetEvent event) {
+        if (!(event.getEntity() instanceof Mob mob)) return;
+        if (!(event.getNewTarget() instanceof ServerPlayer player)) return;
+
+        var curse = ItemCurse.get(player);
+        if (curse == null || !curse.has(ItemCurseType.ONE_RING_HELD)) return;
+
+        //if corruption under 75 and mob not next to player cancel event
+        if(OneRingCurse.corruption(player)<75 && mob.distanceTo(player)>1) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
     public static void onEquipmentChanged(LivingEquipmentChangeEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer)) return;
 
@@ -92,6 +106,9 @@ public class ModEvents {
         var itemCurse = ItemCurse.get(player);
 
         tracker.TrackInventory(player);
+
+        if(itemCurse==null) return;
+
         OneRingCurse.tick(player,itemCurse);
     }
 
